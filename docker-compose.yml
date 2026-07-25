@@ -1,0 +1,22 @@
+# Runs the SuperKart backend and frontend together.
+#   docker compose up --build
+services:
+  backend:
+    build: ./backend
+    container_name: superkart-backend
+    ports:
+      - "7860:7860"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: superkart-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      # The frontend reaches the backend over the internal Docker network,
+      # so the public Codespace URL never has to be hardcoded anywhere.
+      - BACKEND_URL=http://backend:7860
+    depends_on:
+      - backend
+    restart: unless-stopped
